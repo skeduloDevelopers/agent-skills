@@ -33,7 +33,7 @@ If your use case isn't cron-based or inbound-SMS-based, it's a Triggered Action.
 
 Triggered Actions require:
 
-- **API access token** in the `Authorization: Bearer <token>` header for every `/triggered_actions` API call. Tokens are minted in Pulse Web → Settings → API Tokens. The `sked` CLI handles this automatically once you've run `sked tenant login --alias <alias>` — the alias is your shorthand for the tenant + stored token.
+- **API access token** in the `Authorization: Bearer <token>` header for every `/triggered_actions` API call. Tokens are minted in Pulse Web → Settings → API Tokens. The `sked` CLI handles this automatically once you've run `sked tenant login web -a <alias>` — the alias is your shorthand for the tenant + stored token.
 - **HTTPS only.** Skedulo refuses non-HTTPS URLs in the `/triggered_actions` API itself and in any `action.url` for `call_url` actions. There is no `http://` exception even for localhost / dev — use ngrok or similar for local-tunnel testing.
 - **Skedulo for Salesforce tenants need an API user** configured for the team. Without it, the platform cannot perform reads/writes back to the SF side from the triggered action's GraphQL `query`. Configure via Pulse Web → Settings → API user, per environment (sandbox + production).
 - **Change-event tracking** must be enabled on any object that an `object_modified` trigger fires on (see [Trigger Type 1: `object_modified`](#trigger-type-1-object_modified) for the enablement steps). Standard objects + custom objects created on or after 2024-05-10 are tracked automatically; older custom objects need manual enablement.

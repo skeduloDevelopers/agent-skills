@@ -204,8 +204,8 @@ sked artifacts horizon-list-config upsert -a <alias> -f horizon-list-configs/<fe
 # Deploy the whole package (all configs together)
 sked package deploy local -a <alias> -p .
 
-# Production: register first, then deploy
-sked package register -p .
+# Production: register a GitHub commit of the package first, then deploy
+sked package register -s <github-reference-url>
 sked package deploy registered -a <alias> -p <package-name> --packageVersion <v>
 ```
 

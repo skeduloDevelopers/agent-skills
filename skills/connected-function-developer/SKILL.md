@@ -62,7 +62,7 @@ This file defines the function configuration:
 - `version`: Always "2"
 - `name`: Lowercase with hyphens, describes purpose
 - `description`: Clear explanation for administrators
-- `runtime`: Use "nodejs18.x"
+- `runtime`: Use "nodejs24.x"
 - `settings.configVars`: Array of configuration variables
 
 ### Configuration Variables
@@ -231,7 +231,7 @@ curl --location 'http://127.0.0.1:3000/health' \
 sked artifacts function upsert -f state.json
 
 # Or as part of package
-sked package deploy -p .
+sked package deploy local -p .
 ```
 
 ### 5. Test Deployed Function

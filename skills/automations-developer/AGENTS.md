@@ -16,7 +16,7 @@ Create, edit, and deploy Skedulo Pulse automations — AWS Step Functions state 
 - Triggers fire on platform change events (`objectModified`)
 - Wrap JSONata expressions in `{% ... %}`; the platform auto-injects `QueryLanguage: "JSONata"` and a per-Task `Assign` block — do not set them yourself
 - Apply the documented schema corrections — the raw Step Functions schema will not load as-is
-- Authenticate every request with `Authorization: Bearer <jwt>` (`sked auth print-token`)
+- Authenticate every request with `Authorization: Bearer <jwt>` (`sked http` adds it for you)
 - For server-side code, use `connected-function-developer` instead
 
 ## Example

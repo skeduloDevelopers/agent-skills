@@ -17,19 +17,31 @@ All artifact commands follow: `sked artifacts <type> <operation> [flags] -a <ali
 
 ### Operations by Type
 
-| Type | get | list | upsert | delete | Identifier |
-|------|-----|------|--------|--------|------------|
-| custom-field | Yes | Yes (`--objectName` required) | Yes | Yes | `--name` + `--objectName` |
-| custom-object | Yes | Yes | Yes | Yes | `--name` |
-| function | No | Yes | Yes | Yes | `--name` |
-| webhook | Yes | Yes | Yes | Yes | `--name` |
-| web-extension | No | No | Yes | Yes | `--name` |
-| horizon-page | Yes | Yes | Yes | Yes | `--slug` |
-| horizon-template | Yes | Yes | Yes | Yes | `--name` |
-| triggered-action | Yes | Yes | Yes | Yes | `--name` |
-| mobile-extension | No | No | Yes | Yes | `--name` |
-| public-page | No | No | Yes | Yes | `--name` |
-| user-role | Yes | Yes | Yes | Yes | `--name` |
+| Type | Stage | get | list | upsert | delete | Identifier |
+|------|-------|-----|------|--------|--------|------------|
+| automation | Alpha | Yes | Yes | Yes | Yes | `--name` |
+| config-variable | GA | Yes | Yes | Yes | Yes | check `--help` |
+| custom-agent | Alpha | Yes | Yes | Yes | Yes | check `--help` |
+| custom-field | GA | Yes | Yes (`--objectName` required) | Yes | Yes | `--name` + `--objectName` |
+| custom-object | GA | Yes | Yes | Yes | Yes | `--name` |
+| form-builder | GA | Yes | Yes | Yes | Yes | check `--help` |
+| function | GA | No | Yes | Yes | Yes | `--name` |
+| horizon-custom-action | Beta | Yes | Yes | Yes | Yes | check `--help` |
+| horizon-list-config | Beta | Yes | Yes (`--objectName` required) | Yes | Yes | `--name` + `--objectName` (`DEFAULT_LIST` is the object's default list) |
+| horizon-page | GA | Yes | Yes | Yes | Yes | `--slug` |
+| horizon-template | GA | Yes | Yes | Yes | Yes | `--name` |
+| horizon-tenant-config | Beta | Yes | Yes | Yes | Yes | none (one per tenant) |
+| mobile-extension | GA | Yes | No | Yes | Yes | `--name` |
+| public-page | Beta | No | Yes | Yes | Yes | `--name` |
+| record-access-policy | Beta | Yes | Yes | Yes | Yes | check `--help` |
+| standard-object-override | Beta | Yes | Yes | Yes | Yes | check `--help` |
+| triggered-action | GA | Yes | Yes | Yes | Yes | `--name` |
+| url-override | GA | Yes | Yes | Yes | Yes | check `--help` |
+| user-role | GA | Yes | Yes | Yes | Yes | `--name` |
+| web-extension | GA | No | No | Yes | Yes | `--name` |
+| webhook | GA | Yes | Yes | Yes | Yes | `--name` |
+
+Beta and Alpha types only appear on tenants that have them enabled. Automation, custom-field, custom-object, public-page, record-access-policy and standard-object-override are Pulse-only. If a type's commands are missing, run `sked artifacts update-descriptors` to refresh the list for the tenant.
 
 ### Common Artifact Flags
 
@@ -42,7 +54,7 @@ All artifact commands follow: `sked artifacts <type> <operation> [flags] -a <ali
 | `--json` | All commands | JSON output to stdout |
 | `--name <value>` | get, delete, upsert | Artifact identifier |
 | `--slug <value>` | horizon-page only | Page identifier (instead of --name) |
-| `--objectName <value>` | custom-field only | Required parent object name |
+| `--objectName <value>` | custom-field, horizon-list-config | Required parent object name |
 
 **Note:** `create` and `update` are deprecated on all artifact types. Use `upsert` instead.
 
@@ -67,6 +79,31 @@ All artifact commands follow: `sked artifacts <type> <operation> [flags] -a <ali
 | Command | Flags | Needs `-a` |
 |---------|-------|------------|
 | `sked web-extension dev DIRECTORY` | `--json`, `-h` (host) | No (local only) |
+
+## Log Commands
+
+Requires CLI 5.1.2 or later. Run `--help` on each for flags.
+
+| Command | Purpose |
+|---------|---------|
+| `sked logs triggered-action` | Execution logs for one triggered action, by name |
+| `sked logs webhook` | Execution logs for one webhook, by name |
+| `sked logs function` | Logs for a function |
+| `sked logs tail` | Poll for new log entries as they arrive |
+| `sked logs export` | Export logs for every artifact of a type |
+
+## HTTP Command
+
+Requires CLI 5.1.2 or later. `sked http <path> -a <alias>` sends a request to the tenant's API with the saved token attached, so there is no bearer token to copy.
+
+| Flag | Purpose |
+|------|---------|
+| `-X` | HTTP method (GET, or POST when `-d` is set) |
+| `-H "Key: Value"` | Request header, repeatable. A JSON body needs `-H "Content-Type: application/json"` |
+| `-d` | Request body |
+| `-o <file>` | Write the response body to a file |
+| `-f` | Exit non-zero on a 4xx or 5xx response |
+| `--json` | Structured output with status, headers and body |
 
 ## Artifact Descriptions
 
