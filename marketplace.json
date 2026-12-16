@@ -7,12 +7,16 @@
     "skills/automations-developer",
     "skills/connected-function-developer",
     "skills/skedulo-api-developer",
+    "skills/horizon-custom-action-developer",
     "skills/horizon-list-config-developer",
     "skills/horizon-page-developer",
+    "skills/page-builder",
     "skills/mex-developer",
     "skills/object-models-developer",
     "skills/optimization-extension-developer",
+    "skills/record-access-policy-developer",
     "skills/triggered-actions-developer",
+    "skills/url-override-developer",
     "skills/user-role-developer",
     "skills/webhooks-developer"
   ]
