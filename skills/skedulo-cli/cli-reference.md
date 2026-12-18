@@ -31,7 +31,7 @@ All artifact commands follow: `sked artifacts <type> <operation> [flags] -a <ali
 | horizon-page | GA | Yes | Yes | Yes | Yes | `--slug` |
 | horizon-template | GA | Yes | Yes | Yes | Yes | `--name` |
 | horizon-tenant-config | Beta | Yes | Yes | Yes | Yes | none (one per tenant) |
-| mobile-extension | GA | Yes | No | Yes | Yes | `--name` |
+| mobile-extension | GA | Yes | No | Yes | Yes | `--defId` |
 | public-page | Beta | No | Yes | Yes | Yes | `--name` |
 | record-access-policy | Beta | Yes | Yes | Yes | Yes | check `--help` |
 | standard-object-override | Beta | Yes | Yes | Yes | Yes | check `--help` |
@@ -41,7 +41,7 @@ All artifact commands follow: `sked artifacts <type> <operation> [flags] -a <ali
 | web-extension | GA | No | No | Yes | Yes | `--name` |
 | webhook | GA | Yes | Yes | Yes | Yes | `--name` |
 
-Beta and Alpha types only appear on tenants that have them enabled. Automation, custom-field, custom-object, public-page, record-access-policy and standard-object-override are Pulse-only. If a type's commands are missing, run `sked artifacts update-descriptors` to refresh the list for the tenant.
+Beta and Alpha types only appear on tenants that have them enabled. Automation, custom-field, custom-object, public-page, record-access-policy and standard-object-override are Pulse-only. If a type's commands are missing, run `sked artifacts update-descriptors -a <alias>` to refresh the list for the tenant.
 
 ### Common Artifact Flags
 

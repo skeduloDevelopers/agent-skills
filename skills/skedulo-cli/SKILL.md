@@ -129,7 +129,7 @@ Understand what each artifact IS before choosing which to modify. See cli-refere
 
 - **Singular type names:** `sked artifacts function` NOT `functions`. All types are singular: `automation`, `config-variable`, `custom-agent`, `custom-field`, `custom-object`, `form-builder`, `function`, `horizon-custom-action`, `horizon-list-config`, `horizon-page`, `horizon-template`, `horizon-tenant-config`, `mobile-extension`, `public-page`, `record-access-policy`, `standard-object-override`, `triggered-action`, `url-override`, `user-role`, `web-extension`, `webhook`. When unsure, run `sked artifacts --help`.
 - **Async deploys:** `-w` controls wait time (default 900s). Check output for status.
-- **Identifiers:** Most use `--name`; `horizon-page` uses `--slug`; `custom-field` and `horizon-list-config` need `--name` + `--objectName`; `horizon-tenant-config` takes none.
+- **Identifiers:** Most use `--name`; `horizon-page` uses `--slug`; `mobile-extension` uses `--defId`; `custom-field` and `horizon-list-config` need `--name` + `--objectName`; `horizon-tenant-config` takes none.
 - **Full reference:** See cli-reference.md for command syntax and artifact descriptions. For complete artifact JSON schemas, clone SkeduloCLIExamples (see "Look up artifact schemas" rule).
 
 ## Common Mistakes

@@ -37,7 +37,7 @@ If your use case is **not** cron-based and **not** inbound-SMS-based, it is a Tr
 
 Webhooks require:
 
-- **API access token** in the `Authorization: Bearer <token>` header for every `/webhooks` API call. Tokens are minted in Pulse Web → Settings → API Tokens. The `sked` CLI handles this automatically once you have run `sked tenant login web -a <alias>` — the alias is your shorthand for the tenant + stored token.
+- **API access token** in the `Authorization: Bearer <token>` header for every `/webhooks` API call. Tokens are minted in Pulse Web → Settings → Developer tools → API tokens. The `sked` CLI handles this automatically once you have run `sked tenant login web -a <alias>` — the alias is your shorthand for the tenant + stored token.
 - **HTTPS only.** Skedulo refuses non-HTTPS URLs. There is no `http://` exception even for localhost / dev — use ngrok or a similar tunnel for local testing.
 - **Skedulo for Salesforce tenants need an API user** configured for the team, so the platform can act against the tenant on the webhook's behalf. Configure via Pulse Web → Settings → API user, per environment (sandbox + production).
 - **`inbound_sms` requires a Skedulo-provisioned phone number.** Skedulo purchases a number through Twilio and pre-configures it to route inbound messages to your tenant. **You cannot self-provision this** — contact your Skedulo Customer Success Manager to request an inbound SMS number before an `inbound_sms` webhook will receive anything. The webhook artifact upserts fine without the number, but it never fires until the number is wired up.
