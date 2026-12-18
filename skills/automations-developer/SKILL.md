@@ -42,8 +42,10 @@ https://api.skedulo.com            # production tenants
 ### Auth
 
 All requests use `Authorization: Bearer <jwt>`. Get the token from:
-- The `sked` CLI: `sked auth print-token`
+- An API token minted in Pulse Web → Settings → Developer tools → API tokens
 - An OAuth2 interactive flow against the tenant's OAuth2 endpoint
+
+With CLI 5.1.2 or later, `sked http` attaches your saved token for you: `sked http /automations/ -a <alias>`.
 
 ### Endpoints
 
@@ -760,14 +762,17 @@ When working against a tenant repeatedly, use the `sked` CLI to manage authentic
 
 ```bash
 # Authenticate with your tenant
-sked auth login
+sked tenant login web -a <alias>
 
-# Export the token for use in API calls
-export AUTOMATION_SERVICE_TOKEN=$(sked auth print-token)
+# Call the API with the saved token (CLI 5.1.2 or later)
+sked http /automations/ -a <alias>
+
+# For curl, export an API token minted in Pulse Web → Settings → Developer tools → API tokens
+export AUTOMATION_SERVICE_TOKEN="<api-token>"
 export AUTOMATION_SERVICE_URL="https://api.skedulo.com"  # adjust per tenant
 ```
 
-Re-run `sked auth login` when your token expires.
+Re-run `sked tenant login web -a <alias>` when your token expires.
 
 ---
 

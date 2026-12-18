@@ -405,8 +405,8 @@ sked artifacts horizon-page upsert -a <alias> -f horizon-page/<slug>.horizon-pag
 # Deploy the whole package (pages + templates together)
 sked package deploy local -p .
 
-# Production: register first, then deploy
-sked package register -p .
+# Production: register a GitHub commit of the package first, then deploy
+sked package register -s <github-reference-url>
 sked package deploy registered -a <alias> -p <package-name> --packageVersion <v>
 ```
 

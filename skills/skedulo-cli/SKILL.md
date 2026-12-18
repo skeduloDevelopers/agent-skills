@@ -87,7 +87,7 @@ When creating or modifying **any** artifact, **never guess the JSON schema**.
 2. Read the relevant example files for the artifact type you're creating
 3. Use them as your template — adapt names/values but preserve the structure
 
-This applies to all artifact types: custom-field, custom-object, function, webhook, triggered-action, horizon-page, horizon-template, web-extension, mobile-extension, public-page, user-role.
+The repo has examples for: automation, config-variable, custom-agent, custom-field, custom-object, function, horizon-page, horizon-template, public-page, triggered-action, user-role, web-extension, webhook. For a type with no example, export an existing artifact with `get -o /tmp/<dir>` and use it as the template, or ask the user.
 
 **Why:** Artifact schemas vary significantly by type and subtype. Custom fields differ by field type (Picklist needs `picklistValues`, Lookup needs `referenceFields`, etc.). Functions, webhooks, and triggered actions each have unique required properties. Guessing leads to failed deploys.
 
@@ -127,9 +127,9 @@ Understand what each artifact IS before choosing which to modify. See cli-refere
 
 ## Notes
 
-- **Singular type names:** `sked artifacts function` NOT `functions`. All types are singular: `function`, `webhook`, `custom-field`, `custom-object`, `horizon-page`, `horizon-template`, `triggered-action`, `web-extension`, `mobile-extension`, `public-page`, `user-role`. When unsure, run `sked artifacts --help`.
+- **Singular type names:** `sked artifacts function` NOT `functions`. All types are singular: `automation`, `config-variable`, `custom-agent`, `custom-field`, `custom-object`, `form-builder`, `function`, `horizon-custom-action`, `horizon-list-config`, `horizon-page`, `horizon-template`, `horizon-tenant-config`, `mobile-extension`, `public-page`, `record-access-policy`, `standard-object-override`, `triggered-action`, `url-override`, `user-role`, `web-extension`, `webhook`. When unsure, run `sked artifacts --help`.
 - **Async deploys:** `-w` controls wait time (default 900s). Check output for status.
-- **Identifiers:** Most use `--name`; `horizon-page` uses `--slug`; `custom-field` needs `--name` + `--objectName`.
+- **Identifiers:** Most use `--name`; `horizon-page` uses `--slug`; `mobile-extension` uses `--defId`; `custom-field` and `horizon-list-config` need `--name` + `--objectName`; `horizon-tenant-config` takes none.
 - **Full reference:** See cli-reference.md for command syntax and artifact descriptions. For complete artifact JSON schemas, clone SkeduloCLIExamples (see "Look up artifact schemas" rule).
 
 ## Common Mistakes
